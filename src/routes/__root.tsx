@@ -80,10 +80,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Felicitous Tours & Travels Ltd — Premium Travel Management, Lagos" },
       { name: "description", content: "Lagos-based boutique travel advisory. Custom tours, family vacations, corporate retreats, visa processing and flight management, executed with precision." },
       { name: "author", content: "Felicitous Tours & Travels Ltd" },
-      { property: "og:title", content: "Felicitous Tours & Travels Ltd" },
-      { property: "og:description", content: "Premium travel management from Victoria Island, Lagos. Your journey begins with us." },
+      { property: "og:title", content: "Felicitous Tours & Travels Ltd — Premium Travel Management, Lagos" },
+      { property: "og:description", content: "Lagos-based boutique travel advisory. Custom tours, family vacations, corporate retreats, visa processing and flight management, executed with precision." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Felicitous Tours & Travels Ltd — Premium Travel Management, Lagos" },
+      { name: "twitter:description", content: "Lagos-based boutique travel advisory. Custom tours, family vacations, corporate retreats, visa processing and flight management, executed with precision." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/fa6b20bf-5b60-4e58-831d-c0f514e9110b/id-preview-80cfe57f--c7e3252c-151f-4b29-ba8c-864d02b94a8d.lovable.app-1783492305074.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/fa6b20bf-5b60-4e58-831d-c0f514e9110b/id-preview-80cfe57f--c7e3252c-151f-4b29-ba8c-864d02b94a8d.lovable.app-1783492305074.png" },
     ],
     links: [
       {
