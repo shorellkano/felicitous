@@ -49,6 +49,14 @@ function Field({
   );
 }
 
+function ArrowIcon() {
+  return (
+    <span className="text-navy/40 group-hover:text-gold transition-colors" aria-hidden>
+      →
+    </span>
+  );
+}
+
 function Contact() {
   const { service } = Route.useSearch();
   const [selected, setSelected] = useState<ServiceOption>(service ?? "Leisure Travel");
