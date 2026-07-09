@@ -44,7 +44,7 @@ function Index() {
             corporate clients across Nigeria and beyond.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link to="/contact" className="inline-flex items-center gap-2 bg-gold text-navy-deep px-7 py-3.5 text-[12px] uppercase tracking-[0.2em] font-medium hover:bg-gold-soft transition-colors">
+            <Link to="/contact" className="inline-flex items-center gap-2 bg-[#E63946] text-cream px-7 py-3.5 text-[12px] uppercase tracking-[0.2em] font-medium hover:bg-[#c92d3a] transition-colors">
               Plan Your Trip <ArrowRight size={15} />
             </Link>
           </div>
