@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import { useState } from "react";
 import { z } from "zod";
-import { Phone, Mail, Instagram, MapPin, CheckCircle2 } from "lucide-react";
+import { Phone, Mail, Instagram, MapPin, CheckCircle2, MessageCircle, Send } from "lucide-react";
 
 const serviceOptions = ["Leisure Travel", "Corporate Travel", "Visa Processing", "Group Travel"] as const;
 type ServiceOption = (typeof serviceOptions)[number];
@@ -46,6 +46,14 @@ function Field({
       />
       {error && <p className="mt-2 text-xs text-red-accent">{error}</p>}
     </div>
+  );
+}
+
+function ArrowIcon() {
+  return (
+    <span className="text-navy/40 group-hover:text-gold transition-colors" aria-hidden>
+      →
+    </span>
   );
 }
 
@@ -110,6 +118,43 @@ function Contact() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-5 md:px-10 pt-16 md:pt-20">
+        <div className="grid gap-4 md:grid-cols-2">
+          <a
+            href="https://wa.me/2348037174729"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center justify-between gap-4 border border-border bg-cream p-6 md:p-8 hover:border-gold transition-colors"
+          >
+            <div className="flex items-center gap-4">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366]/10 text-[#128C7E]">
+                <MessageCircle size={22} />
+              </span>
+              <div>
+                <div className="text-[11px] uppercase tracking-[0.25em] text-navy/60">Fastest reply</div>
+                <div className="mt-1 font-serif text-xl md:text-2xl text-navy">Chat on WhatsApp</div>
+              </div>
+            </div>
+            <ArrowIcon />
+          </a>
+          <a
+            href="#enquiry-form"
+            className="group flex items-center justify-between gap-4 border border-border bg-cream p-6 md:p-8 hover:border-gold transition-colors"
+          >
+            <div className="flex items-center gap-4">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold/15 text-navy">
+                <Send size={20} />
+              </span>
+              <div>
+                <div className="text-[11px] uppercase tracking-[0.25em] text-navy/60">Considered reply</div>
+                <div className="mt-1 font-serif text-xl md:text-2xl text-navy">Send a Message</div>
+              </div>
+            </div>
+            <ArrowIcon />
+          </a>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-5 md:px-10 py-20 md:py-24 grid md:grid-cols-12 gap-12">
         <aside className="md:col-span-4 md:sticky md:top-28 self-start space-y-8">
           <div>
@@ -148,7 +193,7 @@ function Contact() {
           </div>
         </aside>
 
-        <div className="md:col-span-8">
+        <div className="md:col-span-8" id="enquiry-form">
           {submitted ? (
             <div className="border border-gold bg-cream p-10 md:p-14 text-center">
               <CheckCircle2 className="mx-auto text-gold" size={40} strokeWidth={1.4} />

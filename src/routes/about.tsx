@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
-import ceoAsset from "@/assets/ceo-portrait.asset.json";
+import ceoThumb from "@/assets/ceo-thumb.jpg.asset.json";
+import lagosImage from "@/assets/about-lagos.jpg";
 import { Award, ShieldCheck, Sparkles, ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
@@ -62,6 +63,14 @@ function About() {
             retreats, visa processing, and flight bookings, all executed with precision,
             professionalism, and an unwavering commitment to customer satisfaction.
           </p>
+          <div className="mt-4 aspect-[16/9] w-full overflow-hidden bg-cream-deep/40">
+            <img
+              src={lagosImage}
+              alt="Victoria Island, Lagos skyline at dusk"
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </div>
         </Section>
 
         <Section eyebrow="03" title="Our Team">
@@ -97,7 +106,7 @@ function About() {
         <div className="mx-auto max-w-5xl px-5 md:px-10 grid md:grid-cols-5 gap-10 items-center">
           <div className="md:col-span-2">
             <div className="aspect-square w-40 md:w-56 mx-auto overflow-hidden rounded-full bg-cream">
-              <img src={ceoAsset.url} alt="Oluwaseun Bowoto" className="h-full w-full object-cover object-[65%_20%]" />
+              <img src={ceoThumb.url} alt="Oluwaseun Bowoto" className="h-full w-full object-cover object-center" />
             </div>
           </div>
           <div className="md:col-span-3 text-center md:text-left">

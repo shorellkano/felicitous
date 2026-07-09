@@ -2,9 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import heroImage from "@/assets/hero-destination.jpg";
-import ceoAsset from "@/assets/ceo-portrait.asset.json";
+import ceoTeaser from "@/assets/ceo-teaser.jpg.asset.json";
+import { TestimonialCarousel } from "@/components/TestimonialCarousel";
 import {
-  Compass, Users, Briefcase, FileCheck, PlaneTakeoff, ArrowRight, Quote,
+  Compass, Users, Briefcase, FileCheck, PlaneTakeoff, ConciergeBell, GraduationCap, ArrowRight,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -17,6 +18,8 @@ const pillars = [
   { icon: Briefcase, title: "Corporate Travel & Retreats", copy: "Executive logistics and offsites managed with discretion and precision." },
   { icon: FileCheck, title: "Visa Processing", copy: "Documentation, appointments and follow-through, handled by specialists." },
   { icon: PlaneTakeoff, title: "Flight & Itinerary Management", copy: "Complex routings, rebookings and 24/7 travel support in one place." },
+  { icon: ConciergeBell, title: "Airport Protocol & Meet-and-Greet", copy: "Fast-track immigration, VIP escort, and seamless arrivals and departures." },
+  { icon: GraduationCap, title: "Student & Study Abroad Services", copy: "School placement, admission support, study visas and pre-departure guidance." },
 ];
 
 function Index() {
@@ -31,7 +34,7 @@ function Index() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/70 to-navy-deep/30" />
         <div className="relative mx-auto max-w-7xl px-5 md:px-10 pb-20 md:pb-28 pt-32">
-          <p className="text-gold uppercase text-[11px] tracking-[0.3em] mb-6">Est. Victoria Island, Lagos</p>
+          <p className="text-gold uppercase text-[11px] tracking-[0.3em] mb-6">Victoria Island, Lagos</p>
           <h1 className="font-serif text-cream text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] max-w-4xl font-medium">
             Travel, considered.<br/>
             <span className="italic text-gold-soft">Journeys, delivered.</span>
@@ -42,10 +45,7 @@ function Index() {
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link to="/contact" className="inline-flex items-center gap-2 bg-gold text-navy-deep px-7 py-3.5 text-[12px] uppercase tracking-[0.2em] font-medium hover:bg-gold-soft transition-colors">
-              Plan Your Journey <ArrowRight size={15} />
-            </Link>
-            <Link to="/leadership" className="inline-flex items-center gap-2 border border-cream/40 text-cream px-7 py-3.5 text-[12px] uppercase tracking-[0.2em] hover:border-gold hover:text-gold transition-colors">
-              Meet Our Founder
+              Plan Your Trip <ArrowRight size={15} />
             </Link>
           </div>
         </div>
@@ -109,9 +109,9 @@ function Index() {
           <div className="md:col-span-5">
             <div className="aspect-square w-full overflow-hidden bg-cream-deep">
               <img
-                src={ceoAsset.url}
+                src={ceoTeaser.url}
                 alt="Oluwaseun Bowoto, Founder and CEO of Felicitous Tours & Travels"
-                className="h-full w-full object-cover object-[65%_20%]"
+                className="h-full w-full object-cover object-center"
               />
             </div>
           </div>
@@ -134,23 +134,13 @@ function Index() {
       {/* TESTIMONIALS (empty slots) */}
       <section className="bg-cream-deep/40 py-24 md:py-28">
         <div className="mx-auto max-w-7xl px-5 md:px-10">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl mx-auto text-center">
             <p className="text-[11px] uppercase tracking-[0.28em] text-gold">In our clients' words</p>
             <h2 className="mt-4 font-serif text-3xl md:text-4xl text-navy leading-tight">
-              Stories, once they're ready to be told.
+              Stories from the road.
             </h2>
           </div>
-          <div className="mt-14 grid md:grid-cols-3 gap-6">
-            {[0, 1, 2].map((i) => (
-              <figure key={i} className="bg-cream border border-border/70 p-8 min-h-[220px] flex flex-col justify-between">
-                <Quote className="text-gold/50" size={22} />
-                <div className="mt-6 text-navy/30 italic text-sm">Client testimonial forthcoming.</div>
-                <figcaption className="mt-8 text-[11px] uppercase tracking-[0.2em] text-navy/40">
-                  Name · Trip type
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <TestimonialCarousel />
         </div>
       </section>
 

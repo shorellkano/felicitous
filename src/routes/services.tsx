@@ -1,6 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
-import { Compass, Users, Briefcase, FileCheck, PlaneTakeoff, ArrowRight, Check } from "lucide-react";
+import { Compass, Users, Briefcase, FileCheck, PlaneTakeoff, ConciergeBell, GraduationCap, ArrowRight, Check } from "lucide-react";
+import svcLeisure from "@/assets/svc-leisure.jpg";
+import svcFamily from "@/assets/svc-family.jpg";
+import svcCorporate from "@/assets/svc-corporate.jpg";
+import svcVisa from "@/assets/svc-visa.jpg";
+import svcFlight from "@/assets/svc-flight.jpg";
+import svcProtocol from "@/assets/svc-protocol.jpg";
+import svcStudent from "@/assets/svc-student.jpg";
 
 export const Route = createFileRoute("/services")({
   component: Services,
@@ -18,7 +25,7 @@ export const Route = createFileRoute("/services")({
 
 type Service = {
   id: string; num: string; icon: typeof Compass; title: string; desc: string;
-  includes: string[]; forWho: string; formValue: string;
+  includes: string[]; forWho: string; formValue: string; image: string;
 };
 
 const services: Service[] = [
@@ -31,6 +38,7 @@ const services: Service[] = [
     includes: ["Destination research and route design", "Luxury and boutique accommodation", "Private guides, drivers and experiences", "24/7 in-trip concierge support"],
     forWho: "Discerning leisure travellers, honeymooners, milestone celebrations.",
     formValue: "Leisure Travel",
+    image: svcLeisure,
   },
   {
     id: "family-vacation-planning",
@@ -41,6 +49,7 @@ const services: Service[] = [
     includes: ["Family-friendly accommodation vetting", "Connecting flights and ground transfers", "Age-appropriate activities and downtime", "Dietary, medical and access considerations"],
     forWho: "Families planning holidays across two or more generations.",
     formValue: "Leisure Travel",
+    image: svcFamily,
   },
   {
     id: "corporate-travel-retreats",
@@ -51,6 +60,7 @@ const services: Service[] = [
     includes: ["Executive itinerary management", "Group retreat design and delivery", "Preferred-supplier rates and accountability", "Consolidated invoicing and reporting"],
     forWho: "Executives, founders, HR and operations leads at growing companies.",
     formValue: "Corporate Travel",
+    image: svcCorporate,
   },
   {
     id: "visa-processing-documentation",
@@ -61,6 +71,7 @@ const services: Service[] = [
     includes: ["Eligibility review and route recommendation", "Document preparation and translations", "Appointment booking and briefing", "Application tracking to decision"],
     forWho: "Individuals, families and corporate teams applying for tourist, business or study visas.",
     formValue: "Visa Processing",
+    image: svcVisa,
   },
   {
     id: "flight-booking-itinerary-management",
@@ -71,6 +82,29 @@ const services: Service[] = [
     includes: ["Multi-city and open-jaw itineraries", "Fare optimisation across cabin classes", "Seat, meal and status coordination", "Disruption management and rebooking"],
     forWho: "Frequent flyers, corporate travellers and anyone with a non-trivial itinerary.",
     formValue: "Group Travel",
+    image: svcFlight,
+  },
+  {
+    id: "airport-protocol-meet-and-greet",
+    num: "06",
+    icon: ConciergeBell,
+    title: "Airport Protocol & Meet-and-Greet",
+    desc: "A discreet, professional escort through the airport at either end of your journey. We remove the queues, the confusion and the small indignities of modern travel.",
+    includes: ["Fast-track immigration assistance", "VIP arrival and departure escort", "Baggage handling and porter coordination", "Chauffeured transfer hand-off"],
+    forWho: "Executives, VIPs, elderly travellers, families and anyone arriving into an unfamiliar airport.",
+    formValue: "Corporate Travel",
+    image: svcProtocol,
+  },
+  {
+    id: "student-study-abroad-services",
+    num: "07",
+    icon: GraduationCap,
+    title: "Student & Study Abroad Services",
+    desc: "End-to-end support for students preparing to study internationally. We work alongside parents and students from shortlist to first day on campus.",
+    includes: ["School and course placement guidance", "Admission process support", "Study visa preparation and filing", "Pre-departure orientation and logistics"],
+    forWho: "Parents and students planning undergraduate, postgraduate or boarding-school study abroad.",
+    formValue: "Visa Processing",
+    image: svcStudent,
   },
 ];
 
@@ -104,10 +138,13 @@ function Services() {
             className={`grid md:grid-cols-12 gap-10 md:gap-16 py-20 md:py-28 ${idx > 0 ? "border-t border-border/60" : ""} scroll-mt-24`}
           >
             <div className="md:col-span-5">
-              <div className="text-[11px] tabular-nums text-gold tracking-[0.3em]">{s.num} / 05</div>
+              <div className="text-[11px] tabular-nums text-gold tracking-[0.3em]">{s.num} / 07</div>
               <s.icon className="mt-6 text-navy" size={34} strokeWidth={1.3} />
               <h2 className="mt-6 font-serif text-3xl md:text-4xl text-navy leading-tight">{s.title}</h2>
               <p className="mt-5 text-navy/75 text-lg leading-relaxed">{s.desc}</p>
+              <div className="mt-8 aspect-[4/3] w-full max-w-md overflow-hidden bg-cream-deep/40">
+                <img src={s.image} alt="" loading="lazy" className="h-full w-full object-cover" />
+              </div>
               <Link
                 to="/contact"
                 search={{ service: s.formValue }}
