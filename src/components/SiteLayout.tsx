@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Menu, X, Instagram, Phone, Mail, MapPin } from "lucide-react";
+import { WhatsAppFloat } from "./WhatsAppFloat";
+import logoAsset from "@/assets/felicitous-logo-full.png.asset.json";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -11,16 +13,15 @@ const navLinks = [
   { to: "/contact", label: "Contact" },
 ] as const;
 
-function Brand({ tone = "navy" }: { tone?: "navy" | "cream" }) {
-  const color = tone === "navy" ? "text-navy" : "text-cream";
+function Brand({ variant = "header" }: { variant?: "header" | "footer" }) {
+  const cls = variant === "header" ? "h-10 md:h-12" : "h-16 md:h-20";
   return (
-    <Link to="/" className={`flex items-baseline gap-1 ${color}`}>
-      <span className="font-serif text-xl md:text-2xl font-semibold tracking-tight">
-        Felicitous
-      </span>
-      <span className="hidden sm:inline text-[10px] uppercase tracking-[0.25em] text-gold">
-        Tours & Travels
-      </span>
+    <Link to="/" className="inline-flex items-center" aria-label="Felicitous Tours & Travels — Home">
+      <img
+        src={logoAsset.url}
+        alt="Felicitous Tours & Travels Ltd"
+        className={`${cls} w-auto object-contain ${variant === "footer" ? "bg-cream p-3" : ""}`}
+      />
     </Link>
   );
 }
@@ -88,7 +89,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <footer className="bg-navy-deep text-cream mt-24">
         <div className="mx-auto max-w-7xl px-5 md:px-10 py-16 grid gap-12 md:grid-cols-4">
           <div className="md:col-span-2">
-            <Brand tone="cream" />
+            <Brand variant="footer" />
             <p className="mt-5 max-w-md text-cream/70 text-sm leading-relaxed">
               Your journey begins with us, and we make it Felicitous. Boutique travel
               management from Victoria Island, Lagos.
@@ -139,6 +140,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
       </footer>
+      <WhatsAppFloat />
     </div>
   );
 }
