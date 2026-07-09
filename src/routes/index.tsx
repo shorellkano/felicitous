@@ -5,7 +5,7 @@ import heroImage from "@/assets/hero-destination.jpg";
 import ceoTeaser from "@/assets/ceo-teaser.jpg.asset.json";
 import { TestimonialCarousel } from "@/components/TestimonialCarousel";
 import {
-  Compass, Users, Briefcase, FileCheck, PlaneTakeoff, Concierge, GraduationCap, ArrowRight,
+  Compass, Users, Briefcase, FileCheck, PlaneTakeoff, ConciergeBell, GraduationCap, ArrowRight,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -18,7 +18,7 @@ const pillars = [
   { icon: Briefcase, title: "Corporate Travel & Retreats", copy: "Executive logistics and offsites managed with discretion and precision." },
   { icon: FileCheck, title: "Visa Processing", copy: "Documentation, appointments and follow-through, handled by specialists." },
   { icon: PlaneTakeoff, title: "Flight & Itinerary Management", copy: "Complex routings, rebookings and 24/7 travel support in one place." },
-  { icon: Concierge, title: "Airport Protocol & Meet-and-Greet", copy: "Fast-track immigration, VIP escort, and seamless arrivals and departures." },
+  { icon: ConciergeBell, title: "Airport Protocol & Meet-and-Greet", copy: "Fast-track immigration, VIP escort, and seamless arrivals and departures." },
   { icon: GraduationCap, title: "Student & Study Abroad Services", copy: "School placement, admission support, study visas and pre-departure guidance." },
 ];
 
