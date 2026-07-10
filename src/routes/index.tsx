@@ -49,7 +49,7 @@ function Index() {
             <Link to="/contact" className="inline-flex items-center gap-2 bg-[#E63946] text-cream px-7 py-3.5 text-[12px] uppercase tracking-[0.2em] font-medium hover:bg-[#c92d3a] transition-colors w-fit">
               Plan Your Trip <ArrowRight size={15} />
             </Link>
-            <Link to="/offers" className="inline-flex items-center gap-2 border border-cream/60 text-cream px-7 py-3.5 text-[12px] uppercase tracking-[0.2em] font-medium hover:bg-cream/10 transition-colors w-fit">
+            <Link to="/offers" className="inline-flex items-center gap-2 bg-gold text-navy-deep px-7 py-3.5 text-[12px] uppercase tracking-[0.2em] font-medium hover:bg-gold-soft transition-colors w-fit">
               View Offers <ArrowRight size={15} />
             </Link>
           </div>
