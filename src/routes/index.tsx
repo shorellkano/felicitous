@@ -4,6 +4,8 @@ import { SiteLayout } from "@/components/SiteLayout";
 import heroImage from "@/assets/hero-destination.jpg";
 import ceoTeaser from "@/assets/ceo-teaser.jpg.asset.json";
 import { TestimonialCarousel } from "@/components/TestimonialCarousel";
+import { OfferCard } from "@/components/OfferCard";
+import { offers } from "@/data/offers";
 import {
   Compass, Users, Briefcase, FileCheck, PlaneTakeoff, ConciergeBell, GraduationCap, ArrowRight,
 } from "lucide-react";
@@ -132,6 +134,26 @@ function Index() {
       </section>
 
       {/* TESTIMONIALS (empty slots) */}
+      {/* CURRENT OFFERS PREVIEW */}
+      <section className="mx-auto max-w-7xl px-5 md:px-10 py-24 md:py-32">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.28em] text-gold">Current Offers</p>
+            <h2 className="mt-4 font-serif text-3xl md:text-4xl text-navy leading-tight">
+              Ready to book, right now.
+            </h2>
+          </div>
+          <Link to="/offers" className="inline-flex items-center gap-2 text-navy border-b-2 border-gold pb-1 text-[12px] uppercase tracking-[0.2em] hover:text-gold self-start md:self-auto">
+            See all offers <ArrowRight size={13} />
+          </Link>
+        </div>
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {offers.slice(0, 3).map((o) => (
+            <OfferCard key={o.id} offer={o} />
+          ))}
+        </div>
+      </section>
+
       <section className="bg-cream-deep/40 py-24 md:py-28">
         <div className="mx-auto max-w-7xl px-5 md:px-10">
           <div className="max-w-2xl mx-auto text-center">
