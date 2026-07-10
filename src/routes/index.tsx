@@ -45,9 +45,12 @@ function Index() {
             Fifteen years of premium travel management for individuals, families and
             corporate clients across Nigeria and beyond.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link to="/contact" className="inline-flex items-center gap-2 bg-[#E63946] text-cream px-7 py-3.5 text-[12px] uppercase tracking-[0.2em] font-medium hover:bg-[#c92d3a] transition-colors">
+          <div className="mt-9 flex flex-col gap-4">
+            <Link to="/contact" className="inline-flex items-center gap-2 bg-[#E63946] text-cream px-7 py-3.5 text-[12px] uppercase tracking-[0.2em] font-medium hover:bg-[#c92d3a] transition-colors w-fit">
               Plan Your Trip <ArrowRight size={15} />
+            </Link>
+            <Link to="/offers" className="inline-flex items-center gap-2 border border-cream/60 text-cream px-7 py-3.5 text-[12px] uppercase tracking-[0.2em] font-medium hover:bg-cream/10 transition-colors w-fit">
+              View Offers <ArrowRight size={15} />
             </Link>
           </div>
         </div>
