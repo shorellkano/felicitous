@@ -25,7 +25,9 @@ export const Route = createFileRoute("/services")({
 
 type Service = {
   id: string; num: string; icon: typeof Compass; title: string; desc: string;
-  includes: string[]; forWho: string; formValue: string; image: string;
+  includes: string[]; forWho: string;
+  formValue: "Leisure Travel" | "Corporate Travel" | "Visa Processing" | "Group Travel";
+  image: string;
 };
 
 const services: Service[] = [
