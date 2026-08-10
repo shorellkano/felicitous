@@ -5,6 +5,7 @@ import heroImage from "@/assets/hero-destination.jpg";
 import ceoTeaser from "@/assets/ceo-teaser.jpg.asset.json";
 import { TestimonialCarousel } from "@/components/TestimonialCarousel";
 import { OfferCard } from "@/components/OfferCard";
+import { FlightSearchWidget } from "@/components/FlightSearchWidget";
 import { offers } from "@/data/offers";
 import {
   Compass, Users, Briefcase, FileCheck, PlaneTakeoff, ConciergeBell, GraduationCap, ArrowRight,
@@ -57,6 +58,8 @@ function Index() {
       </section>
 
       {/* PILLARS */}
+      <FlightSearchWidget />
+
       <section className="mx-auto max-w-7xl px-5 md:px-10 py-24 md:py-32">
         <div className="grid md:grid-cols-12 gap-10 mb-16">
           <div className="md:col-span-4">

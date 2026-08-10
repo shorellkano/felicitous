@@ -1,14 +1,22 @@
 import offerDubai from "@/assets/offer-dubai.jpg";
 import offerKigaliNairobi from "@/assets/offer-kigali-nairobi.jpg";
+import offerCruisenic from "@/assets/offer-cruisenic.jpg";
 
 export type Offer = {
   id: string;
   title: string;
   tagline: string;
   dateRange?: string;
+  location?: string;
   price: string;
   priceNote?: string;
+  /** Optional multi-tier pricing, e.g. Single / Couple */
+  priceTiers?: { label: string; amount: string }[];
   inclusions: string[];
+  urgency?: string;
+  /** ISO date; renders a live countdown when set */
+  countdownTo?: string;
+  ctaLabel?: string;
   terms?: string;
   image?: string;
   imageAlt?: string;
@@ -22,6 +30,34 @@ export function whatsappUrl(message: string) {
 }
 
 export const offers: Offer[] = [
+  {
+    id: "independence-day-all-white-cruisenic",
+    title: "Independence Day All-White Cruisenic",
+    tagline: "Relax. Connect. Make memories.",
+    dateRange: "1 October 2026",
+    location: "Lekki, Lagos",
+    price: "₦100,000",
+    priceTiers: [
+      { label: "Single", amount: "₦100,000" },
+      { label: "Couple", amount: "₦150,000" },
+    ],
+    inclusions: [
+      "Boat Cruise",
+      "Food & Drinks",
+      "Games",
+      "Good Music",
+      "Networking",
+      "Good Vibes",
+    ],
+    urgency: "Limited Slots — full payment secures your spot",
+    countdownTo: "2026-10-01T00:00:00+01:00",
+    ctaLabel: "Reserve Today",
+    terms: "T&Cs apply.",
+    image: offerCruisenic,
+    imageAlt: "Guests in all-white on a sunset boat cruise in Lagos",
+    whatsappMessage:
+      "Hi, I'd like to reserve a spot for the Independence Day All-White Cruisenic",
+  },
   {
     id: "dubai-30-day-visa",
     title: "Dubai",

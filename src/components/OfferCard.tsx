@@ -1,5 +1,29 @@
-import { Check, CalendarDays, MessageCircle } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Check, CalendarDays, MapPin, MessageCircle, Timer } from "lucide-react";
 import { whatsappUrl, type Offer } from "@/data/offers";
+
+function Countdown({ target }: { target: string }) {
+  const [days, setDays] = useState<number | null>(null);
+
+  useEffect(() => {
+    const tick = () => {
+      const diff = new Date(target).getTime() - Date.now();
+      setDays(Math.max(0, Math.ceil(diff / 86_400_000)));
+    };
+    tick();
+    const id = setInterval(tick, 60_000);
+    return () => clearInterval(id);
+  }, [target]);
+
+  if (days === null) return null;
+
+  return (
+    <p className="mt-3 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-navy/70 bg-cream-deep/60 px-3 py-1.5 self-start">
+      <Timer size={13} className="text-gold" />
+      {days === 0 ? "Happening today" : `${days} day${days === 1 ? "" : "s"} to go`}
+    </p>
+  );
+}
 
 export function OfferCard({ offer }: { offer: Offer }) {
   return (
@@ -25,10 +49,30 @@ export function OfferCard({ offer }: { offer: Offer }) {
             {offer.dateRange}
           </p>
         )}
+        {offer.location && (
+          <p className="mt-1.5 inline-flex items-center gap-2 text-sm text-navy/70">
+            <MapPin size={14} className="text-gold" />
+            {offer.location}
+          </p>
+        )}
+        {offer.countdownTo && <Countdown target={offer.countdownTo} />}
         <div className="mt-5 border-t border-border/70 pt-5">
-          <div className="font-serif text-3xl md:text-4xl text-navy">{offer.price}</div>
-          {offer.priceNote && (
-            <p className="mt-1 text-[13px] text-navy/60">{offer.priceNote}</p>
+          {offer.priceTiers?.length ? (
+            <div className="flex flex-wrap gap-x-8 gap-y-4">
+              {offer.priceTiers.map((tier) => (
+                <div key={tier.label}>
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-navy/55">{tier.label}</p>
+                  <div className="mt-1 font-serif text-2xl md:text-3xl text-navy">{tier.amount}</div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <>
+              <div className="font-serif text-3xl md:text-4xl text-navy">{offer.price}</div>
+              {offer.priceNote && (
+                <p className="mt-1 text-[13px] text-navy/60">{offer.priceNote}</p>
+              )}
+            </>
           )}
         </div>
         <ul className="mt-6 space-y-2.5">
@@ -44,13 +88,16 @@ export function OfferCard({ offer }: { offer: Offer }) {
             {offer.terms}
           </p>
         )}
+        {offer.urgency && (
+          <p className="mt-3 text-[12px] text-[#E63946]">{offer.urgency}</p>
+        )}
         <a
           href={whatsappUrl(offer.whatsappMessage)}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-7 inline-flex items-center justify-center gap-2 bg-[#E63946] text-cream px-6 py-3.5 text-[12px] uppercase tracking-[0.2em] font-medium hover:bg-[#c92d3a] transition-colors"
         >
-          <MessageCircle size={15} /> Enquire on WhatsApp
+          <MessageCircle size={15} /> {offer.ctaLabel ?? "Enquire on WhatsApp"}
         </a>
       </div>
     </article>
