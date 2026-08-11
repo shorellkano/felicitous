@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
-import ceoThumb from "@/assets/ceo-thumb.jpg.asset.json";
 import lagosImage from "@/assets/about-lagos.jpg";
 import { Award, ShieldCheck, Sparkles, ArrowRight } from "lucide-react";
 
@@ -106,7 +105,7 @@ function About() {
         <div className="mx-auto max-w-5xl px-5 md:px-10 grid md:grid-cols-5 gap-10 items-center">
           <div className="md:col-span-2">
             <div className="aspect-square w-40 md:w-56 mx-auto overflow-hidden rounded-full bg-cream">
-              <img src={ceoThumb.url} alt="Oluwaseun Bowoto" className="h-full w-full object-cover object-center" />
+              <img src="/ceo-thumb.jpg" alt="Oluwaseun Bamgboye, CEO of Felicitous Travels" className="h-full w-full object-cover object-top" />
             </div>
           </div>
           <div className="md:col-span-3 text-center md:text-left">

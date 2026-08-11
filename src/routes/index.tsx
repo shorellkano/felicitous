@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import heroImage from "@/assets/hero-destination.jpg";
-import ceoTeaser from "@/assets/ceo-teaser.jpg.asset.json";
 import { TestimonialCarousel } from "@/components/TestimonialCarousel";
 import { OfferCard } from "@/components/OfferCard";
 import { FlightSearchWidget } from "@/components/FlightSearchWidget";
@@ -117,8 +116,8 @@ function Index() {
           <div className="md:col-span-5">
             <div className="aspect-square w-full overflow-hidden bg-cream-deep">
               <img
-                src={ceoTeaser.url}
-                alt="Oluwaseun Bowoto, Founder and CEO of Felicitous Tours & Travels"
+                src="/ceo-teaser.jpg"
+                alt="Oluwaseun Bamgboye, CEO of Felicitous Travels"
                 className="h-full w-full object-cover object-center"
               />
             </div>
