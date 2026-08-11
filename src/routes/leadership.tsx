@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
-import ceoHero from "@/assets/ceo-hero.jpg.asset.json";
 import { ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/leadership")({
@@ -12,7 +11,8 @@ export const Route = createFileRoute("/leadership")({
       { property: "og:title", content: "Oluwaseun Bowoto, Founder, Felicitous Tours & Travels" },
       { property: "og:description", content: "Fifteen years of luxury travel, corporate retreats and complex international itineraries." },
       { property: "og:url", content: "/leadership" },
-      { property: "og:image", content: ceoHero.url },
+      { property: "og:image", content: "https://felicitous.lovable.app/ceo-hero.jpg" },
+      { name: "twitter:image", content: "https://felicitous.lovable.app/ceo-hero.jpg" },
     ],
     links: [{ rel: "canonical", href: "/leadership" }],
   }),
@@ -36,8 +36,8 @@ function Leadership() {
           <div className="md:col-span-6 order-1 md:order-2">
             <div className="aspect-[4/5] w-full max-w-md ml-auto overflow-hidden bg-cream">
               <img
-                src={ceoHero.url}
-                alt="Portrait of Oluwaseun Bowoto, Founder and CEO"
+                src="/ceo-hero.jpg"
+                alt="Oluwaseun Bamgboye, CEO of Felicitous Travels"
                 className="h-full w-full object-cover object-top"
               />
             </div>
